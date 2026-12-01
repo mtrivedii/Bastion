@@ -97,7 +97,7 @@ jobs:
           severity: CRITICAL,HIGH
 
       - name: Generate SBOM (Syft)
-        uses: anchore/sbom-action@v0.24.3
+        uses: anchore/sbom-action@v0.24.4
         with:
           image: ${{ env.IMAGE }}
           artifact-name: sbom-${{ github.sha }}.cdx.json
@@ -221,7 +221,7 @@ jobs:
           echo "digest=${digest}" >> "$GITHUB_OUTPUT"
 
       - name: Install Cosign
-        uses: sigstore/cosign-installer@v4.1.2
+        uses: sigstore/cosign-installer@v4.1.4
 
       # Everything below works on the digest, not the tag, so what is signed is exactly what was pushed.
       - name: Sign the image (keyless)
